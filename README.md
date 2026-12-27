@@ -49,6 +49,8 @@ Measured with `node tools/musictest.mjs` (headless, muted; before, only 8 jumps 
 
 New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 60.0 now.
 
+The AudioContext is made with 48 kHz since 2026-12-27. The timetable holds libopenmpt's times at that rate; a tick is a whole number of samples, so on a computer whose sound runs at 44.1 kHz the module would play at another speed and be 0.33 s off by its end (rendered at both rates, not heard in a browser). At 48 kHz nothing changes; `tools/musictest.mjs --short` passes.
+
 ## Write-ups on the site
 
 The write-ups are published as HTML next to the player (`web/writeups/`, generated from `WRITEUP-*.md` and the referenced `figures/`; needs pandoc). After editing a write-up, regenerate with:

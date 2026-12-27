@@ -136,3 +136,6 @@ Picked the stages with integer-only code (the vortex 0x23288 and the 0x22dfc war
 - In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.
 
 x87 control word (audit of 2026-12-27): right. The program's own start-up sets 0x127f (53 bits, to nearest) and the reference has it, because re's harness boots from the entry point and its snapshots keep the word. Seen on every x87 instruction after start-up in a run of 0-160 s.
+
+## Timetable against libopenmpt (2026-12-27)
+- The shipped table is libopenmpt's at 48 kHz: every row within 0.7 ms of a rendering. At 44.1 kHz the end is 0.33 s off, so the player now asks for a 48 kHz AudioContext.
