@@ -13,16 +13,24 @@ const FAR = 0.1;                   // more is not a step but a clock that was la
 const APART = 0.03;                // the module is moved again when it is further than this from the picture
 
 class SmoothClock {
-  restart() { this.time = null; }
+  restart() { this.time = null; this.n = 1; }
   at(audio, now) {
     if (this.time == null) { this.now = now; this.n = 1; return this.time = audio; }
     const passed = Math.max(0, now - this.now), next = this.time + passed, off = audio - next;
     this.now = now;
-    if (passed > 0.004) this.n++;                           // at first the mean of the readings so far: one alone may be a step old
+    if (passed >= 0.004) this.n++;
     if (off > FAR) { this.time = audio; this.n = 1; }       // behind: catch up at once
-    else if (off > -FAR) this.time = Math.max(this.time, next + off * Math.max(Math.min(MOST, PULL * passed), passed > 0.004 ? 1 / this.n : 0));
+    else if (off > -FAR) this.time = Math.max(this.time, next + off * this.gain(passed));
     // else too far ahead: wait for the audio clock, never run backwards
     return this.time;
+  }
+  // the worklet is busy for a moment with a jump and the audio clock falls back by that much: close in quickly again
+  hurry() { this.n = Math.min(this.n, 12); }
+  // How much of the distance to go.  At first the mean of the readings so far, as one alone may be a step old, and
+  // for two seconds a quicker pull, because a new context's clock settles late.
+  gain(passed) {
+    if (passed < 0.004) return PULL * passed;
+    return Math.max(Math.min(MOST, PULL * passed), 1 / this.n, this.n < 120 ? MOST : 0);
   }
 }
 
@@ -52,7 +60,7 @@ export class PlayClock {
     while (this.ac.state === 'running' && !(this.cp.duration && this.ac.currentTime > 0.05) && performance.now() < until) await wait(10);
     await wait(50);
     this.smooth.restart();
-    for (let i = 0; i < 12 && this.ac.state === 'running'; i++) { this.read(); await wait(10); }
+    for (let i = 0; i < 16 && this.ac.state === 'running'; i++) { this.read(); await wait(10); }
   }
   // the picture's time now
   read() {
@@ -71,6 +79,7 @@ export class PlayClock {
   send() {
     if (!this.cp) return;
     this.read(); this.sent = performance.now();
+    this.smooth.hurry();
     this.cp.setPosAt(this.moduleTime(this.pos), this.byAudio ? this.t : this.ac.currentTime);
   }
   seek(pos) { this.read(); this.pos = this.from = pos; if (this.playing) this.send(); }     // paused: start() sends it

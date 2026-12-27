@@ -131,6 +131,6 @@ Picked the stages with integer-only code (the vortex 0x23288 and the 0x22dfc war
 - fx07 K0 re-check: stage 7 = 1536 ticks at K=1 = the model K0 (1536); fx07's oracle ran K=7 for stage 7 (first n 1540 = 7*220), not comparable.
 
 ## Music where the picture is (2026-12-27)
-- Before: module sent with set_position_seconds (lands on the next row), the player only corrected more than 250 ms. Old/new, music minus picture in ms: start +73.4 / +0.8, 9 jumps +0.6 to +87.0 / -0.1 to +4.0, after a pause +2.2 / -0.2, after 20 s +8.8 / +1.9 (`node tools/musictest.mjs`).
+- Before: module sent with set_position_seconds (lands on the next row), the player only corrected more than 250 ms. Old/new, music minus picture in ms: start +73.4 / +2.6, 9 jumps +0.6 to +87.0 / -0.7 to +4.2, after a pause +2.2 / +0.4, after 20 s +8.8 / +1.3 (`node tools/musictest.mjs`).
 - Now `web/playclock.js`: the audio clock smoothed (Firefox moves it in 10.7/21.3 ms steps; the first readings are averaged, a new context's clock is waited for), module placed by `setPosAt {pos, at}`, placed again if it is ever more than 30 ms off.
 - In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.
