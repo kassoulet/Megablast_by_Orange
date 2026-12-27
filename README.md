@@ -22,6 +22,21 @@ See `re/NOTES.md`.
 
 - fx14 player: rows 0-7 / 192-199 are drawn black (`KEEP_FX13_BORDER = false` in `web/fx/fx14.js`); the emulated original shows fx13's stale last frame there under fx14's palette, i.e. green bands. `tools/fx14check.mjs` is unaffected (it does not use `render`).
 
+## Music and picture
+
+libopenmpt goes to the next row when it is sent to a time, so after a jump the music was ahead of the picture by up to a row, and the player only corrected more than 250 ms. Now the picture's time comes from the audio clock without its steps (`web/playclock.js`), and the module starts at the picture's time to the sample (`setPosAt`, added to `web/vendor/chiptune3.worklet.js`).
+
+| music minus picture, ms (Firefox, 48 kHz, 2026-12-27) | before | now |
+|---|---|---|
+| played from the start | +73.4 | +0.8 |
+| after 9 jumps | +0.6 to +87.0 | -0.1 to +4.0 |
+| after a pause | +2.2 | -0.2 |
+| after 20 s of playing | +8.8 | +1.9 |
+
+Measured with `node tools/musictest.mjs` (headless, muted; before, only 8 jumps count, the ninth time was past the end of the demo): the samples the player really puts out are recorded in the page, found again in an uninterrupted rendering of the module, and compared with the picture's time at every refresh; one run each. It fails on the old player (`WEB=DIR` serves another copy). The pictures at the 9 jump times are the same as before (`--pictures`). Not checked: the delay of the sound card and the screen, 44.1 kHz, Chrome, the sound by ear.
+
+New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 59.9 now.
+
 ## Write-ups on the site
 
 The write-ups are published as HTML next to the player (`web/writeups/`, generated from `WRITEUP-*.md` and the referenced `figures/`; needs pandoc). After editing a write-up, regenerate with:

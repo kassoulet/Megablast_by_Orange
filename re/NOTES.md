@@ -129,3 +129,8 @@ Picked the stages with integer-only code (the vortex 0x23288 and the 0x22dfc war
 - Pitfalls found: fdivrp/fsubrp (objdump Intel names) = ST(i) = ST(0) op ST(i); the bit trick is applied to E12 (not Pz). Tables matched the emulator on the first try; the only bug was the j stride.
 - Oracle `STAGE=1c33a NEXT=1c3af UPD=1c33a REND=23288 RET=233ee K1ORDER=10 STATE=52888:4 OUT=re/oracle_fx06.npz` (6 min): ticks 6505..8040, one render per tick. Check `python3 tools/oracle2bin.py re/oracle_fx06.npz x.bin; node tools/fx06check.mjs x.bin`.
 - fx07 K0 re-check: stage 7 = 1536 ticks at K=1 = the model K0 (1536); fx07's oracle ran K=7 for stage 7 (first n 1540 = 7*220), not comparable.
+
+## Music where the picture is (2026-12-27)
+- Before: module sent with set_position_seconds (lands on the next row), the player only corrected more than 250 ms. Old/new, music minus picture in ms: start +73.4 / +0.8, 9 jumps +0.6 to +87.0 / -0.1 to +4.0, after a pause +2.2 / -0.2, after 20 s +8.8 / +1.9 (`node tools/musictest.mjs`).
+- Now `web/playclock.js`: the audio clock smoothed (Firefox moves it in 10.7/21.3 ms steps; the first readings are averaged, a new context's clock is waited for), module placed by `setPosAt {pos, at}`, placed again if it is ever more than 30 ms off.
+- In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.
