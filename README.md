@@ -11,7 +11,7 @@
 Pictures of the web port. [Play it in the browser](https://kassoulet.github.io/Megablast_by_Orange/).
 <!-- /screenshots -->
 
-Port status: **started, 17 of 17 effects ported** (fx02 "moire plasma", fx03 "moire + logo", fx08 "star logo", fx10 "megablast logo" and fx07 "voronoi wire" = bit-exact vs the oracle, see below; fx06 "vortex" = bit-exact; fx05 "cube grid" and fx09 "flower blob" = bit-exact; fx00 "helicopter", fx01 "light rays" and fx04 "light lines" = bit-exact; fx13 "crowd - Dali" = 1 pixel off; fx11 "blue ring", fx12 "checker tunnel", fx14 "bar photo + logo", fx15 "blue sphere", fx16 "green blob" = bit-exact); all 17 stages are real ports in the player. Own `.git` in this folder (not used for commits); originals untouched.
+Port status: **done, 17 of 17 effects ported** (fx02 "moire plasma", fx03 "moire + logo", fx08 "star logo", fx10 "megablast logo" and fx07 "voronoi wire" = bit-exact vs the oracle, see below; fx06 "vortex" = bit-exact; fx05 "cube grid" and fx09 "flower blob" = bit-exact; fx00 "helicopter", fx01 "light rays" and fx04 "light lines" = bit-exact; fx13 "crowd - Dali" = 1 pixel off; fx11 "blue ring", fx12 "checker tunnel", fx14 "bar photo + logo", fx15 "blue sphere", fx16 "green blob" = bit-exact); all 17 stages are real ports in the player. Own `.git` in this folder; originals untouched.
 Files: DEMO.EXE (PMODE/W 1.20 + Watcom C + MIDAS-like lib), DATA.DAT (4 MB blob, 24 assets by offset table), MUSTAKS.S3M (music, 285 s used), PLASTI3D.PCX (texture).
 Run the player: `cd web && python3 -m http.server 8000` (shell copied from `../stv/web`: pause, seek, effect list, 4:3). Test: `node tools/uitest.mjs` (headless Chrome: play/pause/seek, ported effect renders, seek determinism; passes).
 ## What is bit-exact vs not
